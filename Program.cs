@@ -14,18 +14,18 @@ namespace System.Data.SQLite2.Test
                 conn.Open();
                 try
                 {
-                    conn.EnableExtensions(true);
-                    conn.LoadExtension("e_sqlite3.dll", "sqlite3_fts5_init");
+                    //conn.EnableExtensions(true);
+                    //conn.LoadExtension("e_sqlite3.dll", "sqlite3_fts5_init");
                 }
                 catch (Exception ex)
                 {
                     Console.WriteLine($"sqlite3_fts5_init load failed: {ex}");
                 }
-                comand.CommandText = "SELECT NameValue from Products";
+                comand.CommandText = "SELECT rowid, title, content FROM docs WHERE docs MATCH 'search'";
                 using (var reader = comand.ExecuteReader())
                     while (reader.Read())
                     {
-                        Console.WriteLine(reader.GetString(0));
+                        Console.WriteLine($"{reader.GetString(1)} - {reader.GetString(2)}");
                     }
             }
             Console.ReadKey();

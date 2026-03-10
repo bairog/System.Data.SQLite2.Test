@@ -2,13 +2,13 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
+    <!--There is no need to add <PlatformTarget>x64</PlatformTarget> when targeting net8.0-->
     <TargetFramework>net472</TargetFramework>
-    <RuntimeIdentifer>win-x64</RuntimeIdentifer>
     <!--<PlatformTarget>x64</PlatformTarget>-->
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="SourceGear.sqlite3.ext" Version="3.50.4.2" />
+    <PackageReference Include="SourceGear.sqlite3" Version="3.50.4.5" />
     <PackageReference Include="System.Data.SQLite" Version="2.0.2" />
   </ItemGroup>
 
